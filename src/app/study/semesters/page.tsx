@@ -5,7 +5,7 @@ import Semester from "@/models/study/Semester";
 import Subject from "@/models/study/Subject";
 import { ensureSeedData } from "@/lib/study/seed";
 import { BookOpen, ChevronRight, Layers } from "lucide-react";
-import AdSlot from "@/components/study/AdSlot";
+
 
 export const revalidate = 60;
 
@@ -28,7 +28,7 @@ export default async function SemestersPage() {
         <p className="text-sm text-slate-600 font-medium">Select your semester to browse subjects and study materials.</p>
       </div>
 
-      <AdSlot position="subject-page" />
+
 
       {/* Semesters Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

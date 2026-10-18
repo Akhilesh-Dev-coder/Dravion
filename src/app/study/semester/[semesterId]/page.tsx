@@ -6,7 +6,7 @@ import Semester from "@/models/study/Semester";
 import Subject from "@/models/study/Subject";
 import Chapter from "@/models/study/Chapter";
 import { BookOpen, ChevronRight, Layers, ArrowLeft } from "lucide-react";
-import AdSlot from "@/components/study/AdSlot";
+
 
 export const revalidate = 60;
 
@@ -86,7 +86,7 @@ export default async function SemesterDetailsPage({
         </div>
       </div>
 
-      <AdSlot position="subject-page" />
+
 
       {/* Subjects Grid */}
       {subjectsWithChapters.length === 0 ? (

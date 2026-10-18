@@ -6,7 +6,7 @@ import Subject from "@/models/study/Subject";
 import StudyMaterial from "@/models/study/StudyMaterial";
 import Question from "@/models/study/Question";
 import { ensureSeedData } from "@/lib/study/seed";
-import AdSlot from "@/components/study/AdSlot";
+
 import {
   GraduationCap,
   BookOpen,
@@ -114,8 +114,7 @@ export default async function StudyLandingPage() {
       </section>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-10">
-        {/* Monitization Slot */}
-        <AdSlot position="study-home" />
+
 
         {/* QUICK ACCESS DASHBOARD CARD */}
         <section className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 md:p-8 shadow-xs">
@@ -250,7 +249,7 @@ export default async function StudyLandingPage() {
           </div>
         </section>
 
-        <AdSlot position="mobile-banner" />
+
 
         {/* RECENTLY ADDED MATERIALS */}
         {recentMaterials.length > 0 && (

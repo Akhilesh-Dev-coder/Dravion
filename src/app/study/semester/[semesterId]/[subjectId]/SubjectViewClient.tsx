@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import PDFViewer from "@/components/study/PDFViewer";
-import AdSlot from "@/components/study/AdSlot";
+
 import { BookOpen, FileText, ArrowLeft, HelpCircle, Sparkles, ExternalLink, Clock, Layers } from "lucide-react";
 
 interface SubjectViewClientProps {
@@ -211,7 +211,7 @@ export default function SubjectViewClient({
       </div>
 
       {/* PDF VIEWER FOR SELECTED MODULE */}
-      <AdSlot position="pdf-top" />
+
       {selectedModule?.fileUrl ? (
         <section className="space-y-4 w-full overflow-hidden">
           <PDFViewer
@@ -259,7 +259,7 @@ export default function SubjectViewClient({
         </section>
       ) : null}
 
-      <AdSlot position="pdf-bottom" />
+
 
       {/* PREVIOUS YEAR PAPERS */}
       {pyqPapers.length > 0 && (
@@ -330,7 +330,7 @@ export default function SubjectViewClient({
         </section>
       )}
 
-      <AdSlot position="mobile-banner" />
+
     </div>
   );
 }

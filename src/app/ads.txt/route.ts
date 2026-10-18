@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 
+// AdSense removed — ads.txt intentionally empty.
 export async function GET() {
-  const content = "google.com, pub-1988525992738589, DIRECT, f08c47fec0942fa0\n";
-  return new NextResponse(content, {
+  return new NextResponse("", {
     headers: {
       "Content-Type": "text/plain; charset=utf-8",
       "Cache-Control": "public, max-age=86400, s-maxage=86400",

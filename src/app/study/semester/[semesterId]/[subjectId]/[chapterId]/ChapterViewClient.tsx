@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import PDFViewer from "@/components/study/PDFViewer";
 import MCQQuiz from "@/components/study/MCQQuiz";
-import AdSlot from "@/components/study/AdSlot";
+
 import { BookOpen, FileText, ArrowLeft, HelpCircle, Sparkles, ExternalLink } from "lucide-react";
 
 interface ChapterViewClientProps {
@@ -204,7 +204,7 @@ export default function ChapterViewClient({
       )}
 
       {/* PDF VIEWER SECTION */}
-      <AdSlot position="pdf-top" />
+
       {selectedMaterial ? (
         <section className="space-y-4 w-full overflow-hidden">
           <PDFViewer
@@ -259,7 +259,7 @@ export default function ChapterViewClient({
         </div>
       )}
 
-      <AdSlot position="pdf-bottom" />
+
 
       {/* CHAPTER IMPORTANT QUESTIONS */}
       {questions.length > 0 && (
@@ -294,7 +294,7 @@ export default function ChapterViewClient({
         </section>
       )}
 
-      <AdSlot position="mobile-banner" />
+
     </div>
   );
 }
