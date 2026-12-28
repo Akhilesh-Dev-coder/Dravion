@@ -6,9 +6,13 @@ import Chapter from "@/models/study/Chapter";
 import StudyMaterial from "@/models/study/StudyMaterial";
 import Question from "@/models/study/Question";
 import { ensureSeedData } from "@/lib/study/seed";
+import { isStudyVisible } from "@/lib/siteSettings";
 
 export async function GET(request: Request) {
   try {
+    if (!(await isStudyVisible())) {
+      return NextResponse.json({ error: "Study section is currently unavailable" }, { status: 404 });
+    }
     await dbConnect();
     await ensureSeedData();
 

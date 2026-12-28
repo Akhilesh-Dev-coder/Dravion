@@ -7,9 +7,13 @@ import StudyMaterial from "@/models/study/StudyMaterial";
 import Subject from "@/models/study/Subject";
 import Chapter from "@/models/study/Chapter";
 import Semester from "@/models/study/Semester";
+import { isStudyVisible } from "@/lib/siteSettings";
 
 export async function GET(request: Request) {
   try {
+    if (!(await isStudyVisible())) {
+      return NextResponse.json({ error: "Study section is currently unavailable" }, { status: 404 });
+    }
     await dbConnect();
     const session = await getServerSession(authOptions);
     const { searchParams } = new URL(request.url);
@@ -54,6 +58,9 @@ export async function GET(request: Request) {
 
 export async function POST(request: Request) {
   try {
+    if (!(await isStudyVisible())) {
+      return NextResponse.json({ error: "Study section is currently unavailable" }, { status: 404 });
+    }
     await dbConnect();
     const session = await getServerSession(authOptions);
     const body = await request.json();

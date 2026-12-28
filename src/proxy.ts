@@ -7,10 +7,11 @@
  *
  * Docs: node_modules/next/dist/docs/01-app/03-api-reference/03-file-conventions/proxy.md
  */
-import { withAuth } from "next-auth/middleware";
+import { withAuth, type NextRequestWithAuth } from "next-auth/middleware";
 import { NextResponse } from "next/server";
+import type { NextFetchEvent, NextRequest } from "next/server";
 
-export const proxy = withAuth(
+const authProxy = withAuth(
   function proxy(req) {
     const token = req.nextauth.token;
     const path = req.nextUrl.pathname;
@@ -27,7 +28,24 @@ export const proxy = withAuth(
   }
 );
 
-// Protected routes that require being logged in
+export function proxy(req: NextRequest, event: NextFetchEvent) {
+  const path = req.nextUrl.pathname;
+
+  // Forward pathname so /study/layout.tsx can keep /study/admin accessible when Study is hidden
+  if (path === "/study" || path.startsWith("/study/")) {
+    const requestHeaders = new Headers(req.headers);
+    requestHeaders.set("x-pathname", path);
+    return NextResponse.next({
+      request: {
+        headers: requestHeaders,
+      },
+    });
+  }
+
+  return authProxy(req as NextRequestWithAuth, event);
+}
+
+// Protected routes that require being logged in (+ pathname forwarding for /study)
 export const config = {
-  matcher: ["/dashboard/:path*", "/admin/:path*"],
+  matcher: ["/dashboard/:path*", "/admin/:path*", "/study", "/study/:path*"],
 };

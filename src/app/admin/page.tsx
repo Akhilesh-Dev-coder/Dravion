@@ -18,7 +18,9 @@ import {
   Ban,
   CheckCircle,
   Send,
-  Lock
+  Lock,
+  BookOpen,
+  EyeOff
 } from "lucide-react";
 
 interface AdminStats {
@@ -69,6 +71,8 @@ export default function AdminPage() {
   const [loading, setLoading] = useState(true);
   const [updatingId, setUpdatingId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [studyVisible, setStudyVisible] = useState(false);
+  const [togglingStudy, setTogglingStudy] = useState(false);
   const [emailStatus, setEmailStatus] = useState<Record<string, "idle" | "sending" | "success" | "error">>({});
 
   const fetchData = async () => {
@@ -77,6 +81,7 @@ export default function AdminPage() {
       if (res.ok) {
         const data = await res.json();
         setStats(data.stats);
+        setStudyVisible(Boolean(data.studyVisible));
         setUsers(data.users || []);
         setCards(data.cards || []);
       }
@@ -84,6 +89,30 @@ export default function AdminPage() {
       console.error("Error loading admin stats:", err);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleToggleStudy = async () => {
+    setTogglingStudy(true);
+    try {
+      const nextValue = !studyVisible;
+      const res = await fetch("/api/admin/settings", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ studyVisible: nextValue })
+      });
+
+      if (res.ok) {
+        const data = await res.json();
+        setStudyVisible(Boolean(data.studyVisible));
+      } else {
+        alert("Failed to update Study section visibility.");
+      }
+    } catch (err) {
+      console.error("Toggle Study visibility error:", err);
+      alert("Failed to update Study section visibility.");
+    } finally {
+      setTogglingStudy(false);
     }
   };
 
@@ -383,6 +412,58 @@ export default function AdminPage() {
           </div>
           <span className="text-[10px] text-gray-400 font-bold uppercase tracking-wider block">Total Scans</span>
           <h2 className="text-2xl md:text-3xl font-extrabold text-white">{stats?.totalScans || 0}</h2>
+        </div>
+      </div>
+
+      {/* Study Section Visibility Control */}
+      <div className="glass-panel p-5 rounded-2xl border border-white/5 bg-black/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-start space-x-3.5">
+          <div className={`p-2.5 rounded-xl border ${studyVisible ? "bg-emerald-500/10 border-emerald-500/20 text-emerald-400" : "bg-amber-500/10 border-amber-500/20 text-amber-400"}`}>
+            <BookOpen className="w-5 h-5" />
+          </div>
+          <div className="space-y-1">
+            <div className="flex items-center space-x-2">
+              <h2 className="text-sm font-bold text-white">Study Section</h2>
+              <span className={`inline-flex items-center text-[10px] font-bold px-2 py-0.5 rounded-full border ${
+                studyVisible
+                  ? "bg-emerald-500/10 border-emerald-500/20 text-emerald-400"
+                  : "bg-amber-500/10 border-amber-500/20 text-amber-400"
+              }`}>
+                {studyVisible ? "Visible" : "Hidden"}
+              </span>
+            </div>
+            <p className="text-xs text-gray-400">
+              {studyVisible
+                ? "The Study link is visible on the navbar and footer, and public /study pages are live."
+                : "The Study link is hidden from the navbar and footer, and public /study pages return unavailable."}
+            </p>
+          </div>
+        </div>
+        <div className="flex items-center space-x-2.5 shrink-0">
+          <Link
+            href="/study/admin"
+            className="text-xs font-bold text-gray-300 hover:text-white px-3.5 py-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg transition-all"
+          >
+            Manage Study
+          </Link>
+          <button
+            onClick={handleToggleStudy}
+            disabled={togglingStudy}
+            className={`inline-flex items-center space-x-1.5 text-xs font-bold px-4 py-2 rounded-lg border transition-all cursor-pointer disabled:opacity-50 ${
+              studyVisible
+                ? "bg-amber-500/10 border-amber-500/30 text-amber-300 hover:bg-amber-500/20"
+                : "bg-emerald-500/10 border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/20"
+            }`}
+          >
+            {togglingStudy ? (
+              <Loader2 className="w-3.5 h-3.5 animate-spin" />
+            ) : studyVisible ? (
+              <EyeOff className="w-3.5 h-3.5" />
+            ) : (
+              <Eye className="w-3.5 h-3.5" />
+            )}
+            <span>{studyVisible ? "Hide Study" : "Unhide Study"}</span>
+          </button>
         </div>
       </div>
 

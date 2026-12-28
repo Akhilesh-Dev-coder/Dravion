@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useSession, signOut } from "next-auth/react";
 import { Menu, X, ArrowRight, User } from "lucide-react";
 
-export default function Navbar() {
+export default function Navbar({ showStudy = false }: { showStudy?: boolean }) {
   const { data: session, status } = useSession();
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
@@ -15,7 +15,7 @@ export default function Navbar() {
     { name: "Services", href: "/services" },
     { name: "Products", href: "/products" },
     { name: "Digital Card", href: "/digital-card" },
-    { name: "Study", href: "/study" },
+    ...(showStudy ? [{ name: "Study", href: "/study" }] : []),
     { name: "About", href: "/about" },
     { name: "Contact", href: "/contact" },
   ];

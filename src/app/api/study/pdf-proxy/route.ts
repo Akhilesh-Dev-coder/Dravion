@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import fs from "fs";
 import path from "path";
 import { v2 as cloudinary } from "cloudinary";
+import { isStudyVisible } from "@/lib/siteSettings";
 
 // Configure Cloudinary if credentials exist
 if (
@@ -18,6 +19,10 @@ if (
 }
 
 export async function GET(req: NextRequest) {
+  if (!(await isStudyVisible())) {
+    return NextResponse.json({ error: "Study section is currently unavailable" }, { status: 404 });
+  }
+
   const { searchParams } = new URL(req.url);
   const fileUrl = searchParams.get("url");
 

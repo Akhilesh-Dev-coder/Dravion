@@ -5,6 +5,7 @@ import dbConnect from "@/lib/mongodb";
 import User from "@/models/User";
 import Card from "@/models/Card";
 import Analytics from "@/models/Analytics";
+import { isStudyVisible } from "@/lib/siteSettings";
 
 export async function GET(req: Request) {
   try {
@@ -17,11 +18,12 @@ export async function GET(req: Request) {
 
     await dbConnect();
 
-    const [totalUsers, totalCards, totalViews, totalScans] = await Promise.all([
+    const [totalUsers, totalCards, totalViews, totalScans, studyVisible] = await Promise.all([
       User.countDocuments(),
       Card.countDocuments(),
       Analytics.countDocuments({ eventType: "view" }),
-      Analytics.countDocuments({ eventType: "qr_scan" })
+      Analytics.countDocuments({ eventType: "qr_scan" }),
+      isStudyVisible()
     ]);
 
     const [users, cards] = await Promise.all([
@@ -36,6 +38,7 @@ export async function GET(req: Request) {
         totalViews,
         totalScans
       },
+      studyVisible,
       users,
       cards
     }, { status: 200 });

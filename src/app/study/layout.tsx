@@ -1,7 +1,12 @@
 import React from "react";
 import type { Metadata } from "next";
+import { headers } from "next/headers";
+import { notFound } from "next/navigation";
 import StudyNavbar from "@/components/study/StudyNavbar";
 import StudyFooter from "@/components/study/StudyFooter";
+import { isStudyVisible } from "@/lib/siteSettings";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: {
@@ -31,7 +36,18 @@ export const metadata: Metadata = {
   },
 };
 
-export default function StudyLayout({ children }: { children: React.ReactNode }) {
+export default async function StudyLayout({ children }: { children: React.ReactNode }) {
+  const pathname = (await headers()).get("x-pathname") || "";
+  const isStudyAdmin =
+    pathname === "/study/admin" || pathname.startsWith("/study/admin/");
+
+  if (!isStudyAdmin) {
+    const studyVisible = await isStudyVisible();
+    if (!studyVisible) {
+      notFound();
+    }
+  }
+
   return (
     <div className="flex flex-col min-h-screen bg-slate-50 text-slate-900 font-sans selection:bg-blue-600 selection:text-white">
       <StudyNavbar />
